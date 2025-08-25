@@ -11,14 +11,59 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DevXpert.Academy.Financeiro.Data.Migrations
 {
     [DbContext(typeof(FinanceiroContext))]
-    [Migration("20250430123419_Inicial")]
-    partial class Inicial
+    [Migration("20250825184259_Inicia")]
+    partial class Inicia
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.11");
+
+            modelBuilder.Entity("DevXpert.Academy.Financeiro.Domain.Alunos.Aluno", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DataHoraAlteracao")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DataHoraCriacao")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Alunos", (string)null);
+                });
+
+            modelBuilder.Entity("DevXpert.Academy.Financeiro.Domain.Alunos.Matricula", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("AlunoId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Ativa")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("DataHoraAlteracao")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DataHoraCriacao")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlunoId");
+
+                    b.ToTable("Matriculas", (string)null);
+                });
 
             modelBuilder.Entity("DevXpert.Academy.Financeiro.Domain.Pagamentos.Pagamento", b =>
                 {
@@ -40,11 +85,30 @@ namespace DevXpert.Academy.Financeiro.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("MatriculaId");
+
                     b.ToTable("Pagamentos", (string)null);
+                });
+
+            modelBuilder.Entity("DevXpert.Academy.Financeiro.Domain.Alunos.Matricula", b =>
+                {
+                    b.HasOne("DevXpert.Academy.Financeiro.Domain.Alunos.Aluno", "Aluno")
+                        .WithMany("Matriculas")
+                        .HasForeignKey("AlunoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Aluno");
                 });
 
             modelBuilder.Entity("DevXpert.Academy.Financeiro.Domain.Pagamentos.Pagamento", b =>
                 {
+                    b.HasOne("DevXpert.Academy.Financeiro.Domain.Alunos.Matricula", "Matricula")
+                        .WithMany("Pagamentos")
+                        .HasForeignKey("MatriculaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.OwnsOne("DevXpert.Academy.Financeiro.Domain.Pagamentos.ValuesObejcts.DadosCartao", "DadosCartao", b1 =>
                         {
                             b1.Property<Guid>("PagamentoId")
@@ -89,7 +153,19 @@ namespace DevXpert.Academy.Financeiro.Data.Migrations
 
                     b.Navigation("DadosCartao");
 
+                    b.Navigation("Matricula");
+
                     b.Navigation("Situacao");
+                });
+
+            modelBuilder.Entity("DevXpert.Academy.Financeiro.Domain.Alunos.Aluno", b =>
+                {
+                    b.Navigation("Matriculas");
+                });
+
+            modelBuilder.Entity("DevXpert.Academy.Financeiro.Domain.Alunos.Matricula", b =>
+                {
+                    b.Navigation("Pagamentos");
                 });
 #pragma warning restore 612, 618
         }

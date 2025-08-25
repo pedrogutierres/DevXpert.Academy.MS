@@ -1,7 +1,7 @@
 ﻿using DevXpert.Academy.Core.Domain.Messages;
 using System;
 
-namespace DevXpert.Academy.Financeiro.Domain.IntegrationEvents
+namespace DevXpert.Academy.Financeiro.Domain.IntegrationMessages
 {
     public class PagamentoAprovadoEvent : Event
     {

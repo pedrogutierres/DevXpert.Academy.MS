@@ -1,14 +1,14 @@
 ﻿using DevXpert.Academy.Core.Domain.Messages;
 using System;
 
-namespace DevXpert.Academy.Financeiro.Domain.IntegrationEvents
+namespace DevXpert.Academy.Financeiro.Domain.IntegrationMessages
 {
-    public class PagamentoRecusadoEvent : Event
+    public class PagamentoEstornadoEvent : Event
     {
         public Guid MatriculaId { get; private set; }
         public string Motivo { get; private set; }
 
-        public PagamentoRecusadoEvent(Guid id, Guid matriculaId, string motivo) : base("Pagamento")
+        public PagamentoEstornadoEvent(Guid id, Guid matriculaId, string motivo) : base("Pagamento")
         {
             AggregateId = id;
             MatriculaId = matriculaId;

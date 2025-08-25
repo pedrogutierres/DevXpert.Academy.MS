@@ -113,6 +113,9 @@ A estrutura do projeto (em evolução) é organizada da seguinte forma:
 	- Conteudo: http://localhost:5003/swagger
 	- Financeiro: http://localhost:5004/swagger
 
+5. **Limpar base de dados**
+	- Case queira limpar o banco de dados, executar o arquivo cmd dentro do caminhoa ".\src\backend\clear-database.cmd"
+
 ### **Uso do Blog**
 
 1. **Usuário Administrador Padrão:** Poderá ser utilizado como o administrador da API, onde poderá visualizar, editar e excluir cursos.

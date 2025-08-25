@@ -3,6 +3,7 @@ using DevXpert.Academy.Core.APIModel.Configurations;
 using DevXpert.Academy.Core.APIModel.Middlewares;
 using DevXpert.Academy.Financeiro.API.Configurations;
 using DevXpert.Academy.Financeiro.API.Helpers;
+using DevXpert.Academy.Financeiro.Domain.Pagamentos.Commands;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
@@ -38,7 +39,8 @@ namespace DevXpert.Academy.Financeiro.API
                     BaseQueueName = "financeiro",
                     MessageTypes = new Dictionary<string, Type>
                     {
-                        //{ "NomeDaMensagem", typeof(NomeDaMensagem) }
+                        { "RegistrarPagamentoCommand", typeof(RegistrarPagamentoCommand) },
+                        { "SolicitarEstornoPagamentoDaMatriculaCommand", typeof(SolicitarEstornoPagamentoDaMatriculaCommand) },
                     }
                 };
             });

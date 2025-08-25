@@ -1,4 +1,5 @@
-﻿using DevXpert.Academy.Financeiro.Data;
+﻿using Dapper;
+using DevXpert.Academy.Financeiro.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -30,19 +31,46 @@ namespace DevXpert.Academy.Financeiro.API.Helpers
             using var scope = serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
             var env = scope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
 
-            var financeiroContext = scope.ServiceProvider.GetRequiredService<FinanceiroContext>();
+            var context = scope.ServiceProvider.GetRequiredService<FinanceiroContext>();
 
             if (env.IsDevelopment() || env.EnvironmentName == "Test")
             {
-                await financeiroContext.Database.MigrateAsync();
+                await context.Database.MigrateAsync();
                 
-                await EnsureSeed(scope);
+                await EnsureSeed(scope, context);
             }
         }
 
-        private static async Task EnsureSeed(IServiceScope scope)
+        private static async Task EnsureSeed(IServiceScope scope, DbContext context)
         {
-            // TODO: desenvolver
+            if (await context.Database.GetDbConnection().ExecuteScalarAsync<int>("SELECT COUNT(*) FROM Alunos") > 0)
+                return;
+
+            #region Aluno Pedro
+            await context.Database.GetDbConnection().ExecuteAsync(@"
+                INSERT INTO Alunos (Id, Nome, DataHoraCriacao)
+                            VALUES (@Id, @Nome, @DataHoraCriacao)",
+                         new
+                         {
+                             Id = Guid.Parse("6e91fbf4-73dd-444c-9f5c-f1821e568634"),
+                             Nome = "Pedro",
+                             DataHoraCriacao = DateTime.UtcNow
+                         });
+            #endregion
+
+            #region Aluno Eduardo
+            await context.Database.GetDbConnection().ExecuteAsync(@"
+                INSERT INTO Alunos (Id, Nome, DataHoraCriacao)
+                            VALUES (@Id, @Nome, @DataHoraCriacao)",
+                        new
+                        {
+                            Id = Guid.Parse("b4c5b1e0-8a55-4c12-8903-51bea5c3756a"),
+                            Nome = "Eduardo",
+                            DataHoraCriacao = DateTime.UtcNow
+                        });
+            #endregion
+
+            await context.SaveChangesAsync();
         }
     }
 }
