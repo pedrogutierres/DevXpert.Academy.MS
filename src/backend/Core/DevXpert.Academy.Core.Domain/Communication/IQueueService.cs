@@ -5,6 +5,6 @@ namespace DevXpert.Academy.Core.Domain.Communication
 {
     public interface IQueueService
     {
-        Task Enqueue(Command<bool> command);
+        Task Enqueue(Message<bool> command);
     }
 }

@@ -27,7 +27,7 @@ namespace DevXpert.Academy.Financeiro.API.Configurations
             services.AddScoped<IRequestHandler<ProcessarPagamentoCommand, bool>, PagamentoCommandHandler>();
             services.AddScoped<IRequestHandler<SolicitarEstornoPagamentoDaMatriculaCommand, bool>, PagamentoCommandHandler>();
             services.AddScoped<IRequestHandler<EstornarPagamentoCommand, bool>, PagamentoCommandHandler>();
-            services.AddScoped<IRequestHandler<RegistrarAlunoCommand, bool>, AlunoCommandHandler>();
+            services.AddScoped<IRequestHandler<RegistrarAlunoCommand, bool>, AlunoHandler>();
 
             // Events
             services.AddScoped<INotificationHandler<PagamentoRegistradoEvent>, PagamentoEventHandler>();
@@ -35,6 +35,7 @@ namespace DevXpert.Academy.Financeiro.API.Configurations
             services.AddScoped<INotificationHandler<PagamentoRecusadoEvent>, PagamentoEventHandler>();
             services.AddScoped<INotificationHandler<PagamentoEstornadoEvent>, PagamentoEventHandler>();
             services.AddScoped<INotificationHandler<PagamentoCanceladoEvent>, PagamentoEventHandler>();
+            services.AddScoped<INotificationHandler<MatriculaCadastradaEvent>, AlunoHandler>();
         }
     }
 }

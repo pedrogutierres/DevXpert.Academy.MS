@@ -32,7 +32,7 @@ namespace DevXpert.Academy.Core.Domain.Communication.Mediatr
             await _mediator.Publish(@event, cancellation);
         }
 
-        public Task Enqueue(Command<bool> command, CancellationToken cancellation = default)
+        public Task Enqueue(Message<bool> command, CancellationToken cancellation = default)
         {
             // A instancia do serviço de fila está sendo recuperado aqui pelo provider, para não ficar sendo criado atoa a todo momento
             // Até o momento são poucos serviços enfileirados

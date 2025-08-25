@@ -25,13 +25,13 @@ namespace DevXpert.Academy.Core.APIModel.Services
             };
         }
 
-        public Task Enqueue(Command<bool> command)
+        public Task Enqueue(Message<bool> command)
         {
             using var connection = _factory.CreateConnection();
             using var channel = connection.CreateModel();
 
             channel.ExchangeDeclare(
-                exchange: "commands",
+                exchange: "messages",
                 type: ExchangeType.Direct,
                 durable: true,
                 autoDelete: false
@@ -43,7 +43,7 @@ namespace DevXpert.Academy.Core.APIModel.Services
 
             var bodyMessage = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(command));
 
-            channel.BasicPublish(exchange: "commands",
+            channel.BasicPublish(exchange: "messages",
                                  routingKey: command.MessageType,
                                  basicProperties: properties,
                                  body: bodyMessage);

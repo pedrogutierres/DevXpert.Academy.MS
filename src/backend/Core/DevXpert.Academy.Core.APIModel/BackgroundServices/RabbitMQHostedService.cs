@@ -106,7 +106,7 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
             }
 
             // Criar a exchange automaticamente
-            _channel.ExchangeDeclare("commands", ExchangeType.Direct, durable: true);
+            _channel.ExchangeDeclare("messages", ExchangeType.Direct, durable: true);
 
             foreach (var messageType in MessageTypeRegistry)
             {
@@ -124,7 +124,7 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
                 // Fazer o bind da fila com a exchange
                 _channel.QueueBind(
                     queue: key,
-                    exchange: "commands",
+                    exchange: "messages",
                     routingKey: messageType.Key
                 );
             }
@@ -132,7 +132,8 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
             var consumer = new EventingBasicConsumer(_channel);
             consumer.Received += async (sender, eventArgs) =>
             {
-                Command<bool> command;
+                Command<bool> command = null;
+                Event @event = null;
                 string contentString = null;
 
                 try
@@ -146,7 +147,11 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
 
                     contentString = Encoding.UTF8.GetString(eventArgs.Body.ToArray());
 
-                    command = (Command<bool>)JsonConvert.DeserializeObject(Encoding.UTF8.GetString(eventArgs.Body.ToArray()), type, JsonSettingsPrivateSetters);
+                    // TODO: melhorar como saber se é um event ou command, talvez no cabeçalho
+                    if (messageTypeString.EndsWith("Event"))
+                        @event = (Event)JsonConvert.DeserializeObject(Encoding.UTF8.GetString(eventArgs.Body.ToArray()), type, JsonSettingsPrivateSetters);
+                    else
+                        command = (Command<bool>)JsonConvert.DeserializeObject(Encoding.UTF8.GetString(eventArgs.Body.ToArray()), type, JsonSettingsPrivateSetters);
                 }
                 catch (JsonSerializationException ex)
                 {
@@ -169,9 +174,9 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
                     return;
                 }
 
-                if (command == null)
+                if (command == null && @event == null)
                 {
-                    _logger.LogWarning($"Não foi identificado o Command da fila: {eventArgs.RoutingKey} | body: {contentString}");
+                    _logger.LogWarning($"Não foi identificado o Command ou Event da fila: {eventArgs.RoutingKey} | body: {contentString}");
 
                     // TODO: verificar se deve jogar em uma dead queue
 
@@ -188,21 +193,35 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
                     var services = scope.ServiceProvider;
                     var mediator = services.GetRequiredService<IMediatorHandler>();
 
-                    var result = await mediator.SendCommand(command, cancellationToken);
-
-                    if (result)
-                        _channel.BasicAck(eventArgs.DeliveryTag, false);
-                    else
+                    if (@event != null)
                     {
-                        // TODO: verificar se deve jogar em uma dead queue
+                        await mediator.RaiseEvent(@event, cancellationToken);
 
-                        // Aplicar o No Ack sem enfileirar novamente a mensagem pois ainda trará erro
-                        _channel.BasicNack(eventArgs.DeliveryTag, false, false);
+                        // TODO: melhorar para saber se houve erros
+                        _channel.BasicAck(eventArgs.DeliveryTag, false);
+                    }
+
+                    if (command != null)
+                    {
+                        var result = await mediator.SendCommand(command, cancellationToken);
+
+                        if (result)
+                            _channel.BasicAck(eventArgs.DeliveryTag, false);
+                        else
+                        {
+                            // TODO: verificar se deve jogar em uma dead queue
+
+                            // Aplicar o No Ack sem enfileirar novamente a mensagem pois ainda trará erro
+                            _channel.BasicNack(eventArgs.DeliveryTag, false, false);
+                        }
                     }
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError($"Erro ao tentar chamar o Command {command.GetType().FullName} | fila: {eventArgs.RoutingKey} | body: {contentString} | erro: {ex}");
+                    if (@event != null)
+                        _logger.LogError($"Erro ao tentar chamar o Event {@event.GetType().FullName} | fila: {eventArgs.RoutingKey} | body: {contentString} | erro: {ex}");
+                    else
+                        _logger.LogError($"Erro ao tentar chamar o Command {command.GetType().FullName} | fila: {eventArgs.RoutingKey} | body: {contentString} | erro: {ex}");
 
                     _channel.BasicNack(eventArgs.DeliveryTag, false, true);
                 }

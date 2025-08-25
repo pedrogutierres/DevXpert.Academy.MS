@@ -9,6 +9,6 @@ namespace DevXpert.Academy.Core.Domain.Communication.Mediatr
         Task<TResponse> SendCommand<TResponse>(Command<TResponse> command, CancellationToken cancellation = default);
         Task RaiseEvent<T>(T @event, CancellationToken cancellation = default) where T : Event;
 
-        Task Enqueue(Command<bool> command, CancellationToken cancellation = default);
+        Task Enqueue(Message<bool> message, CancellationToken cancellation = default);
     }
 }
