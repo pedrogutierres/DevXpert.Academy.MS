@@ -49,6 +49,9 @@ namespace DevXpert.Academy.Financeiro.Data.Migrations
                     b.Property<bool>("Ativa")
                         .HasColumnType("INTEGER");
 
+                    b.Property<Guid>("CursoId")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime?>("DataHoraAlteracao")
                         .HasColumnType("TEXT");
 

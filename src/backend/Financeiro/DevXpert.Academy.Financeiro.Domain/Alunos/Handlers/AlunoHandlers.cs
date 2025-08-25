@@ -53,7 +53,7 @@ namespace DevXpert.Academy.Financeiro.Domain.Alunos.Handlers
                     return;
             }
 
-            var matricula = new Matricula(Guid.NewGuid(), aluno.Id, notification.CursoId);
+            var matricula = new Matricula(notification.MatriculaId, aluno.Id, notification.CursoId);
 
             aluno.Matricular(matricula);
 

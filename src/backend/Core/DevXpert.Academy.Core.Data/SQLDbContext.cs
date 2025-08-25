@@ -120,7 +120,13 @@ namespace DevXpert.Academy.Core.Data
                 return;
 
             foreach (var domainEvent in domainEvents.OrderBy(p => p.Timestamp))
+            {
                 await _mediator.RaiseEvent(domainEvent);
+
+                // TODO: Refatorar, provavelmente alguem olhar o evento em enfileirar com Command ou todos eventos de dominio serem enfileirados
+                if (domainEvent.Queue)
+                    await _mediator.Enqueue(domainEvent);
+            }
         }
     }
 }

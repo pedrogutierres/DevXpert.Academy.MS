@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DevXpert.Academy.Financeiro.Data.Migrations
 {
     [DbContext(typeof(FinanceiroContext))]
-    [Migration("20250825184259_Inicia")]
-    partial class Inicia
+    [Migration("20250825193414_Inicial")]
+    partial class Inicial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -51,6 +51,9 @@ namespace DevXpert.Academy.Financeiro.Data.Migrations
 
                     b.Property<bool>("Ativa")
                         .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("CursoId")
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("DataHoraAlteracao")
                         .HasColumnType("TEXT");

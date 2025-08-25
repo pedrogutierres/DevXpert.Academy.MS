@@ -40,6 +40,7 @@ namespace DevXpert.Academy.Financeiro.API
                     BaseQueueName = "financeiro",
                     MessageTypes = new Dictionary<string, Type>
                     {
+                        { "MatriculaCadastradaEvent", typeof(MatriculaCadastradaEvent) },
                         { "RegistrarAlunoCommand", typeof(RegistrarAlunoCommand) },
                         { "RegistrarPagamentoCommand", typeof(RegistrarPagamentoCommand) },
                         { "SolicitarEstornoPagamentoDaMatriculaCommand", typeof(SolicitarEstornoPagamentoDaMatriculaCommand) },

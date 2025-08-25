@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DevXpert.Academy.Financeiro.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class Inicia : Migration
+    public partial class Inicial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -31,6 +31,7 @@ namespace DevXpert.Academy.Financeiro.Data.Migrations
                 {
                     Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     AlunoId = table.Column<Guid>(type: "TEXT", nullable: false),
+                    CursoId = table.Column<Guid>(type: "TEXT", nullable: false),
                     Ativa = table.Column<bool>(type: "INTEGER", nullable: false),
                     DataHoraCriacao = table.Column<DateTime>(type: "TEXT", nullable: false),
                     DataHoraAlteracao = table.Column<DateTime>(type: "TEXT", nullable: true)
