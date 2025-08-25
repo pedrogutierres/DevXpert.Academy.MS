@@ -1,6 +1,7 @@
 using DevXpert.Academy.Alunos.API.Configurations;
 using DevXpert.Academy.Alunos.API.Helpers;
 using DevXpert.Academy.Alunos.Domain.Alunos.Commands;
+using DevXpert.Academy.Alunos.Domain.IntegrationMessages;
 using DevXpert.Academy.Core.APIModel.BackgroundServices;
 using DevXpert.Academy.Core.APIModel.Configurations;
 using DevXpert.Academy.Core.APIModel.Middlewares;
@@ -39,6 +40,9 @@ namespace DevXpert.Academy.Alunos.API
                     BaseQueueName = "alunos",
                     MessageTypes = new Dictionary<string, Type>
                     {
+                        { "PagamentoAprovadoEvent", typeof(PagamentoAprovadoEvent) },
+                        { "PagamentoEstornadoEvent", typeof(PagamentoEstornadoEvent) },
+                        { "PagamentoCanceladoEvent", typeof(PagamentoCanceladoEvent) },
                         { "RegistrarAlunoCommand", typeof(RegistrarAlunoCommand) }
                     }
                 };
