@@ -116,6 +116,12 @@ A estrutura do projeto (em evolução) é organizada da seguinte forma:
 5. **Limpar base de dados**
 	- Case queira limpar o banco de dados, executar o arquivo cmd dentro do caminhoa ".\src\backend\clear-database.cmd"
 
+6. **Testes possíveis atualmente**
+    - Cadastrar aluno
+	- Vincular a um curso através de uma nova matrícula
+	- Testar o pagamento aprovado
+	- Testar o pagamento recusado, passar a palavra "RECUSADO" em qualquer um dos campos dos dados do cartão
+
 ### **Uso do Blog**
 
 1. **Usuário Administrador Padrão:** Poderá ser utilizado como o administrador da API, onde poderá visualizar, editar e excluir cursos.
