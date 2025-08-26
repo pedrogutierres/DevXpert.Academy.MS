@@ -124,6 +124,8 @@ A estrutura do projeto (em evolução) é organizada da seguinte forma:
 	- Vincular aluno a um curso através de uma nova matrícula (se-matricular)
 	- Testar o pagamento aprovado
 	- Testar o pagamento recusado, passar a palavra "RECUSADO" em qualquer um dos campos dos dados do cartão
+	- Concluir aulas
+	- Emitir certificado
 
 ### **Uso do Blog**
 
