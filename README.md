@@ -51,7 +51,7 @@ A estrutura do projeto (em evolução) é organizada da seguinte forma:
 	- BFF/
 	- Conteudo/
 	- Financeiro/
-  - Frontend/ (Angular)
+  - frontend/ (Angular)
 - README.md - Arquivo de Documentação do Projeto
 - FEEDBACK.md - Arquivo para Consolidação dos Feedbacks
 - .gitignore - Arquivo de Ignoração do Git
@@ -112,13 +112,16 @@ A estrutura do projeto (em evolução) é organizada da seguinte forma:
 	- Alunos: http://localhost:5002/swagger
 	- Conteudo: http://localhost:5003/swagger
 	- Financeiro: http://localhost:5004/swagger
+	- RabbitMQ Management: http://localhost:15672 (user e password: guest)
 
 5. **Limpar base de dados**
 	- Case queira limpar o banco de dados, executar o arquivo cmd dentro do caminhoa ".\src\backend\clear-database.cmd"
 
 6. **Testes possíveis atualmente**
-    - Cadastrar aluno
-	- Vincular a um curso através de uma nova matrícula
+    - Logar com administrador
+	- Gerenciar cursos
+    - Cadastrar e logar como aluno
+	- Vincular aluno a um curso através de uma nova matrícula (se-matricular)
 	- Testar o pagamento aprovado
 	- Testar o pagamento recusado, passar a palavra "RECUSADO" em qualquer um dos campos dos dados do cartão
 

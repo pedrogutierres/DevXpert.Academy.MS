@@ -132,6 +132,9 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
             var consumer = new EventingBasicConsumer(_channel);
             consumer.Received += async (sender, eventArgs) =>
             {
+                // TODO: ainda pretendo melhorar a questão de usar Command e/ou Events, ou algum novo como "IntegrationEvent"
+                // ainda analisarei com mais calma
+
                 Command<bool> command = null;
                 Event @event = null;
                 string contentString = null;
@@ -157,7 +160,7 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
                 {
                     _logger.LogError($"Erro ao tentar desserializar o corpo da fila: {eventArgs.RoutingKey} | body: {contentString} | erro: {ex}");
 
-                    // Aplicar o No Ack sem enfileirar novamente a mensagem pois ainda trará erro
+                    // Aplicar o No Ack sem enfileirar novamente a mensagem pois ainda trará sempre erro de json
                     _channel.BasicNack(eventArgs.DeliveryTag, false, false);
 
                     return;
@@ -185,7 +188,10 @@ namespace DevXpert.Academy.Core.APIModel.BackgroundServices
                     return;
                 }
 
-                //_logger.LogInformation($"Mensagem do tipo {command.GetType().FullName} recebida.");
+                if (command != null)
+                    _logger.LogInformation($"Mensagem do tipo command {command.GetType().FullName} recebida.");
+                else
+                    _logger.LogInformation($"Mensagem do tipo event {@event.GetType().FullName} recebida.");
 
                 try
                 {
