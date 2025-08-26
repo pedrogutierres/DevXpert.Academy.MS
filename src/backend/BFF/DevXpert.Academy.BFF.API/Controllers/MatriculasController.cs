@@ -104,7 +104,7 @@ namespace DevXpert.Academy.BFF.API.Controllers
                 return BadRequest();
 
             if (!string.IsNullOrEmpty(result.UrlCertificado))
-                return Redirect(result.UrlCertificado);
+                return Ok(result.UrlCertificado);
 
             return Ok(result);
         }

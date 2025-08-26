@@ -72,36 +72,60 @@ namespace DevXpert.Academy.Alunos.API.Helpers
             #endregion
 
             #region Criar Cursos Exemplos
-            int i = 1;
-            foreach (var id in new Guid[] { Guid.Parse("4caf0c97-f39c-49ee-bb2a-5b12c0a5e1c5"), Guid.Parse("7504a4d6-677b-4e70-afd2-420d8885e8bf"), Guid.Parse("02b3a6ea-f89a-4700-89ea-f2e0f13527ae") })
-            {
-                await context.Database.GetDbConnection().ExecuteAsync(@"
-                    INSERT INTO Cursos (Id, Titulo, Valor, Ativo, DataHoraCriacao)
-                                VALUES (@Id, @Titulo, @Valor, @Ativo, @DataHoraCriacao)",
-                                new
-                                {
-                                    Id = id,
-                                    Titulo = $"Curso {i}",
-                                    Valor = 100,
-                                    Ativo = true,
-                                    DataHoraCriacao = DateTime.UtcNow
-                                });
+            await context.Database.GetDbConnection().ExecuteAsync(@"
+                INSERT INTO Cursos (Id, Titulo, Valor, Ativo, DataHoraCriacao)
+                            VALUES (@Id, @Titulo, @Valor, @Ativo, @DataHoraCriacao)",
+                           new
+                           {
+                               Id = Guid.Parse("4caf0c97-f39c-49ee-bb2a-5b12c0a5e1c5"),
+                               Titulo = $"Curso 1",
+                               Valor = 100,
+                               Ativo = true,
+                               DataHoraCriacao = DateTime.UtcNow
+                           });
 
-                for (int a = 1; a <= new Random().Next(1, 10); a++)
-                {
-                    await context.Database.GetDbConnection().ExecuteAsync(@"
-                        INSERT INTO CursosAulas (Id, CursoId, DataHoraCriacao)
-                                         VALUES (@Id, @CursoId, @DataHoraCriacao)",
-                                   new
-                                   {
-                                       Id = Guid.NewGuid(),
-                                       CursoId = id,
-                                       DataHoraCriacao = DateTime.UtcNow
-                                   });
-                }
+            await context.Database.GetDbConnection().ExecuteAsync(@"
+                INSERT INTO CursosAulas (Id, CursoId, DataHoraCriacao)
+                                 VALUES (@Id, @CursoId, @DataHoraCriacao)",
+                   new
+                   {
+                       Id = Guid.Parse("aa7d7d82-0204-427d-8a50-3208a0ba5295"),
+                       CursoId = Guid.Parse("4caf0c97-f39c-49ee-bb2a-5b12c0a5e1c5"),
+                       DataHoraCriacao = DateTime.UtcNow
+                   });
 
-                i++;
-            }
+            await context.Database.GetDbConnection().ExecuteAsync(@"
+                INSERT INTO CursosAulas (Id, CursoId, DataHoraCriacao)
+                                 VALUES (@Id, @CursoId, @DataHoraCriacao)",
+                   new
+                   {
+                       Id = Guid.Parse("89c49688-b5d0-4730-8746-461a793b7376"),
+                       CursoId = Guid.Parse("4caf0c97-f39c-49ee-bb2a-5b12c0a5e1c5"),
+                       DataHoraCriacao = DateTime.UtcNow
+                   });
+
+
+            await context.Database.GetDbConnection().ExecuteAsync(@"
+                INSERT INTO Cursos (Id, Titulo, Valor, Ativo, DataHoraCriacao)
+                            VALUES (@Id, @Titulo, @Valor, @Ativo, @DataHoraCriacao)",
+                           new
+                           {
+                               Id = Guid.Parse("c0de608f-0fe8-442b-9a2c-0d6dfb996f65"),
+                               Titulo = $"Curso 2",
+                               Valor = 199.90,
+                               Ativo = true,
+                               DataHoraCriacao = DateTime.UtcNow
+                           });
+
+            await context.Database.GetDbConnection().ExecuteAsync(@"
+                INSERT INTO CursosAulas (Id, CursoId, DataHoraCriacao)
+                                 VALUES (@Id, @CursoId, @DataHoraCriacao)",
+                   new
+                   {
+                       Id = Guid.Parse("f74ab81e-b057-4f25-9c8e-f2dc4dd06b32"),
+                       CursoId = Guid.Parse("c0de608f-0fe8-442b-9a2c-0d6dfb996f65"),
+                       DataHoraCriacao = DateTime.UtcNow
+                   });
 
             await context.Database.GetDbConnection().ExecuteAsync(@"
                 INSERT INTO Cursos (Id, Titulo, Valor, Ativo, DataHoraCriacao)
