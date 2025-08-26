@@ -7,6 +7,8 @@ namespace DevXpert.Academy.Conteudo.Domain.Cursos.Events
     {
         public CursoAtivadoEvent(Guid id) : base("Curso")
         {
+            Queue = true; // TODO: Refatorar, provavelmente alguem olhar o evento em enfileirar com Command ou todos eventos de dominio serem enfileirados
+
             AggregateId = id;
         }
     }

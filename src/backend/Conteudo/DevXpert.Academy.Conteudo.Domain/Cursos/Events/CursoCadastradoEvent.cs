@@ -14,6 +14,8 @@ namespace DevXpert.Academy.Conteudo.Domain.Cursos.Events
 
         public CursoCadastradoEvent(Guid id, string titulo, string descricao, int cargaHorario, decimal valor, List<AulaCadastradaEvent> aulas) : base(nameof(Curso))
         {
+            Queue = true; // TODO: Refatorar, provavelmente alguem olhar o evento em enfileirar com Command ou todos eventos de dominio serem enfileirados
+
             AggregateId = id;
             Titulo = titulo;
             Descricao = descricao;

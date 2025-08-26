@@ -43,7 +43,14 @@ namespace DevXpert.Academy.Alunos.API
                         { "PagamentoAprovadoEvent", typeof(PagamentoAprovadoEvent) },
                         { "PagamentoEstornadoEvent", typeof(PagamentoEstornadoEvent) },
                         { "PagamentoCanceladoEvent", typeof(PagamentoCanceladoEvent) },
-                        { "RegistrarAlunoCommand", typeof(RegistrarAlunoCommand) }
+                        { "RegistrarAlunoCommand", typeof(RegistrarAlunoCommand) },
+                        { "CursoCadastradoEvent", typeof(CursoCadastradoEvent) },
+                        { "CursoTituloAlteradoEvent", typeof(CursoTituloAlteradoEvent) },
+                        { "CursoValorAlteradoEvent", typeof(CursoValorAlteradoEvent) },
+                        { "CursoAtivadoEvent", typeof(CursoAtivadoEvent) },
+                        { "CursoInativadoEvent", typeof(CursoInativadoEvent) },
+                        { "AulaCadastradaEvent", typeof(AulaCadastradaEvent) },
+                        { "AulaExcluidaEvent", typeof(AulaExcluidaEvent) },
                     }
                 };
             });

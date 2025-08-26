@@ -2,7 +2,7 @@
 
 namespace DevXpert.Academy.Alunos.Domain.Cursos.Interfaces
 {
-    public interface ICursoReadOnlyRepository : IReadOnlyRepository<Curso>
+    public interface ICursoRepository : IRepository<Curso>
     {
     }
 }

@@ -44,11 +44,14 @@ namespace DevXpert.Academy.Alunos.API.Controllers
         [HttpPost("cursos/{cursoId:guid}/se-matricular")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AlunoSeMatricular([FromRoute] Guid cursoId, [FromBody] RealizarPagamentoViewModel pagamento, [FromServices] ICursoReadOnlyRepository cursoRepository)
+        public async Task<IActionResult> AlunoSeMatricular([FromRoute] Guid cursoId, [FromBody] RealizarPagamentoViewModel pagamento, [FromServices] ICursoRepository cursoRepository)
         {
             var curso = await cursoRepository.ObterPorId(cursoId);
             if (curso == null)
                 return BadRequest("Curso não encontrado.");
+
+            if (!curso.Ativo)
+                return BadRequest("Curso não está ativo, impossível se matricular.");
 
             var matricula = await _alunoService.Matricular(_user.UsuarioId, cursoId);
             if (matricula == null)
@@ -66,7 +69,7 @@ namespace DevXpert.Academy.Alunos.API.Controllers
         [HttpPost("{matriculaId:guid}/realizar-pagamento")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> RealizarPagamentoMatricula([FromRoute] Guid matriculaId, RealizarPagamentoViewModel pagamento, [FromServices] ICursoReadOnlyRepository cursoRepository)
+        public async Task<IActionResult> RealizarPagamentoMatricula([FromRoute] Guid matriculaId, RealizarPagamentoViewModel pagamento, [FromServices] ICursoRepository cursoRepository)
         {
             var matricula = await _alunoRepository.ObterMatricula(matriculaId) ?? throw new BusinessException("Matrícula não encontrada.");
             if (matricula.Ativa)
@@ -99,7 +102,7 @@ namespace DevXpert.Academy.Alunos.API.Controllers
         [HttpPost("cursos/{cursoId:guid}/matricular-aluno/{alunoId:guid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AdministradorMatricularAluno([FromRoute] Guid cursoId, [FromRoute] Guid alunoId, [FromServices] ICursoReadOnlyRepository cursoRepository)
+        public async Task<IActionResult> AdministradorMatricularAluno([FromRoute] Guid cursoId, [FromRoute] Guid alunoId, [FromServices] ICursoRepository cursoRepository)
         {
             var curso = await cursoRepository.ObterPorId(cursoId);
             if (curso == null)
