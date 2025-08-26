@@ -139,7 +139,7 @@ namespace DevXpert.Academy.Alunos.API.Controllers
         [HttpPost("{matriculaId:guid}/certificado")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AlunoObterCertificado([FromRoute] Guid matriculaId)
+        public async Task<ActionResult<MatriculaCertificadoViewModel>> AlunoObterCertificado([FromRoute] Guid matriculaId)
         {
             var aluno = await _alunoRepository.ObterAtravesDaMatricula(matriculaId, true);
             if (aluno == null)
@@ -150,11 +150,11 @@ namespace DevXpert.Academy.Alunos.API.Controllers
 
             var matricula = aluno.Matriculas.First(m => m.Id == matriculaId);
             if (matricula.Concluido)
-                return Response(matricula.Certificado.CertificadoUrl);
+                return new MatriculaCertificadoViewModel { UrlCertificado = matricula.Certificado.CertificadoUrl };
 
             // Apenas para garantir caso o certificado não tenha sido emitido ainda corretamente
             if (matricula.Curso.Aulas.Count == aluno.AulasConcluidas.Count)
-                return Response(await _alunoService.EmitirCertificado(matricula.Id));
+                return new MatriculaCertificadoViewModel { UrlCertificado = await _alunoService.EmitirCertificado(matricula.Id) };
 
             return BadRequest($"Conclua a aulas do curso {matricula.Curso.Titulo} para obter o certificado.");
         }

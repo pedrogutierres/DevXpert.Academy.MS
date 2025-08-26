@@ -53,7 +53,7 @@ namespace DevXpert.Academy.Alunos.Domain.Alunos
         {
             Concluido = true;
             DataHoraConclusaoDoCurso = DateTime.Now;
-            Certificado = new Certificado("gerar-link", DataHoraConclusaoDoCurso.Value);
+            Certificado = new Certificado("https://github.com/pedrogutierres/DevXpert.Academy.MS/docs/certificado.jpg", DataHoraConclusaoDoCurso.Value);
 
             AddEvent(new MatriculaCursoConcluidoEvent(Id, AlunoId, CursoId, DataHoraConclusaoDoCurso.Value));
         }

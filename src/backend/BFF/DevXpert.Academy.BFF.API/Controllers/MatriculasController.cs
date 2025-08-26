@@ -8,6 +8,7 @@ using DevXpert.Academy.Core.Domain.Messages.CommonMessages.Notifications;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Reflection;
 
 namespace DevXpert.Academy.BFF.API.Controllers
 {
@@ -101,6 +102,9 @@ namespace DevXpert.Academy.BFF.API.Controllers
             var result = await _alunosApiClient.AlunoObterCertificadoAsync(_user.AccessToken, matriculaId);
             if (result == null)
                 return BadRequest();
+
+            if (!string.IsNullOrEmpty(result.UrlCertificado))
+                return Redirect(result.UrlCertificado);
 
             return Ok(result);
         }

@@ -1,4 +1,5 @@
 ﻿using DevXpert.Academy.BFF.API.ViewModels.Alunos;
+using DevXpert.Academy.BFF.API.ViewModels.Matriculas;
 using DevXpert.Academy.Core.APIModel.ResponseType;
 using DevXpert.Academy.Core.Domain.Communication.Mediatr;
 using System.Text;
@@ -29,7 +30,7 @@ namespace DevXpert.Academy.BFF.API.Clients
             return await ProcessarRetorno<List<AlunoViewModel>>(response);
         }
 
-        public async Task<ResponseSuccess?> AlunoSeMatricularAsync(string accessToken, Guid cursoId, object viewModel)
+        public async Task<ResponseSuccess> AlunoSeMatricularAsync(string accessToken, Guid cursoId, object viewModel)
         {
             _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
 
@@ -81,13 +82,13 @@ namespace DevXpert.Academy.BFF.API.Clients
             return await ProcessarRetorno<ResponseSuccess>(response);
         }
 
-        public async Task<ResponseSuccess> AlunoObterCertificadoAsync(string accessToken, Guid matriculaId)
+        public async Task<MatriculaCertificadoViewModel> AlunoObterCertificadoAsync(string accessToken, Guid matriculaId)
         {
             _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
 
             var response = await _httpClient.PostAsync($"/api/matriculas/{matriculaId}/certificado", null);
 
-            return await ProcessarRetorno<ResponseSuccess>(response);
+            return await ProcessarRetorno<MatriculaCertificadoViewModel>(response);
         }
     }
 }
